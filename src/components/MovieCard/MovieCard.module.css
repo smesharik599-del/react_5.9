@@ -1,4 +1,4 @@
-/* Внешняя оболочка компонента <Card> */
+
 .card {
   width: 451px;
   height: 280px;
@@ -17,14 +17,13 @@
   justify-content: center;
 }
 
-/* Внутренний контейнер Ant Design внутри <Card> (сбрасываем стандартные отступы) */
+
 .cardBody {
   display: flex;
   padding: 0;
   height: 100%;
 }
 
-/* Левая колонка под постер фильма */
 .posterWrapper {
   width: 40%;
   height: 100%;
@@ -32,7 +31,6 @@
   background-color: #e5e5e5;
 }
 
-/* Сама картинка постера */
 .posterImage {
   display: block;
   width: 100%;
@@ -40,7 +38,7 @@
   object-fit: cover;
 }
 
-/* Правая колонка со всем текстом */
+
 .infoWrapper {
   width: 60%;
   padding: 12px 20px;
@@ -49,7 +47,7 @@
   overflow: hidden;
 }
 
-/* Заголовок фильма ("The way back") */
+
 .title {
   margin-top: 0 !important;
   margin-bottom: 6px !important;
@@ -59,7 +57,7 @@
   color: #000000 !important;
 }
 
-/* Дата выхода ("March 5, 2020") */
+
 .releaseDate {
   display: block;
   margin-bottom: 8px;
@@ -67,7 +65,7 @@
   color: #827e7e;
 }
 
-/* Контейнер для плашек с жанрами */
+
 .genresList {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +73,7 @@
   margin-bottom: 10px;
 }
 
-/* Отдельный тег жанра ("Action", "Drama") */
+
 .genreTag {
   margin-right: 0;
   padding: 1px 6px;
@@ -87,7 +85,7 @@
   border-radius: 2px;
 }
 
-/* Текст описания фильма */
+
 .overview {
   margin-bottom: 0 !important;
   font-size: 12px;
