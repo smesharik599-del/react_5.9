@@ -1,69 +1,73 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import MovieCard from "@/components/MovieCard/MovieCard";
+import styles from "@/components/MovieCard/MovieCard.module.css";
+type Movie = {
+  id: number;
+  title: string;
+  overview: string;
+  release_date: string;
+  poster_path: string | null;
+  vote_average: number;
+  genre_ids: number[];
+};
+type Genre = {
+  id: number;
+  name: string;
+};
 
-export default function Home() {
+type GenreListResponse = {
+  genres: Genre[];
+};
+type MovieSearchResponse = {
+  results: Movie[];
+};
+
+export default async function Home() {
+  const apiKey = process.env.TMDB_API_KEY;
+  if (!apiKey) {
+    throw new Error("Нет ключа");
+  }
+  const genreurl = new URL("https://api.themoviedb.org/3/genre/movie/list");
+  genreurl.searchParams.set("api_key", apiKey);
+  const url = new URL("https://api.themoviedb.org/3/search/movie");
+  url.searchParams.set("query", "return");
+  url.searchParams.set("api_key", apiKey);
+
+  const genreResponse = await fetch(genreurl);
+  if (!genreResponse.ok) {
+    throw new Error(`Failed to fetch genres: ${genreResponse.status}`);
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch movies: ${response.status}`);
+  }
+
+  const data: MovieSearchResponse = await response.json();
+  const genredata: GenreListResponse = await genreResponse.json();
+
+  const genrenamesandfilms = data.results.map((film) => {
+    const filmgenre = film.genre_ids.map(
+      (id) => genredata.genres.find((genre) => genre.id === id)?.name,
+    );
+    return { ...film, filmgenre };
+  });
+  const filmwithposters = genrenamesandfilms.map((film) => {
+    const posterURL = film.poster_path
+      ? `https://image.tmdb.org/t/p/w500${film.poster_path}`
+      : "";
+    return { ...film, posterURL };
+  });
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main>
+      <h2>Все фильмы</h2>
+      <p>
+        Фильмы, которые я, скорее всего, не посмотрю. Их примерно{" "}
+        {data.results.length}
+      </p>
+      <section className={styles.movieList}>
+        {filmwithposters.map((film) => (
+          <MovieCard key={film.id} film={film} />
+        ))}
+      </section>
+    </main>
   );
 }
