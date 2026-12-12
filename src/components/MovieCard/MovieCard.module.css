@@ -1,6 +1,5 @@
-
 .card {
-  width: 451px;
+  width: 468px;
   height: 280px;
   border-radius: 0;
   border: none;
@@ -17,13 +16,11 @@
   justify-content: center;
 }
 
-
 .cardBody {
   display: flex;
   padding: 0;
   height: 100%;
 }
-
 .posterWrapper {
   width: 40%;
   height: 100%;
@@ -38,7 +35,6 @@
   object-fit: cover;
 }
 
-
 .infoWrapper {
   width: 60%;
   padding: 12px 20px;
@@ -46,7 +42,6 @@
   flex-direction: column;
   overflow: hidden;
 }
-
 
 .title {
   margin-top: 0 !important;
@@ -57,7 +52,6 @@
   color: #000000 !important;
 }
 
-
 .releaseDate {
   display: block;
   margin-bottom: 8px;
@@ -65,14 +59,12 @@
   color: #827e7e;
 }
 
-
 .genresList {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 10px;
 }
-
 
 .genreTag {
   margin-right: 0;
@@ -84,7 +76,6 @@
   border: 1px solid #d9d9d9;
   border-radius: 2px;
 }
-
 
 .overview {
   margin-bottom: 0 !important;

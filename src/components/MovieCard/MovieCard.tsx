@@ -19,20 +19,31 @@ type MovieCardProps = {
 
 export default function MovieCard({ film }: MovieCardProps) {
   return (
-    <Card className={styles.card}>
+    <Card className={styles.card} styles={{ body: { padding: 0 } }}>
       <div className={styles.cardBody}>
         <div className={styles.posterWrapper}>
-          <img src={film.posterURL} alt="hh" className={styles.posterImage} />
+          {film.posterURL ? (
+            <img src={film.posterURL} alt="hh" className={styles.posterImage} />
+          ) : (
+            <img src="#" alt={film.title}></img>
+          )}
         </div>
         <div className={styles.infoWrapper}>
           <h2 className={styles.title}>{film.title}</h2>
           <span className={styles.releaseDate}>
             {film.release_date
-              ? format(new Date(film.release_date), "MMM dd, yyyy")
+              ? format(new Date(film.release_date), "MMMM dd, yyyy")
               : "Нема даты"}
           </span>
           <div className={styles.genresList}>
-            <Tag className={styles.genreTag}>{film.filmgenre.join(", ")}</Tag>
+            {film.filmgenre.map(
+              (genre) =>
+                genre || (
+                  <Tag className={styles.genreTag} key={film.id}>
+                    {genre}
+                  </Tag>
+                ),
+            )}
           </div>
           <p className={styles.overview}>{Shorted(film.overview, 150)}</p>
         </div>
